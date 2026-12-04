@@ -1,0 +1,38 @@
+{
+  "position": {
+    "width": 300,
+    "y": 135,
+    "z": 13,
+    "x": 30,
+    "tabOrder": 13,
+    "height": 140
+  },
+  "name": "0000000d00000f93be58",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "visual": {
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Unplanned events"
+                }
+              },
+              "nativeQueryRef": "Unplanned events",
+              "queryRef": "_Measures.Unplanned events"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "card"
+  }
+}

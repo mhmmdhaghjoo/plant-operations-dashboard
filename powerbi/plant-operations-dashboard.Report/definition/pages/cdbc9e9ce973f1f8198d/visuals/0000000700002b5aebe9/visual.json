@@ -1,0 +1,38 @@
+{
+  "position": {
+    "width": 300,
+    "y": 135,
+    "z": 7,
+    "x": 1158,
+    "tabOrder": 7,
+    "height": 140
+  },
+  "name": "0000000700002b5aebe9",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "visual": {
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Unplanned downtime h"
+                }
+              },
+              "nativeQueryRef": "Unplanned downtime h",
+              "queryRef": "_Measures.Unplanned downtime h"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "card"
+  }
+}

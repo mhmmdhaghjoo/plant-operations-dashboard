@@ -4,6 +4,12 @@ A management report for a nitrogen-fertilizer plant: production against plan, do
 
 I worked for several years on databases and reporting in the petrochemical industry. This project rebuilds that kind of reporting from scratch, in the open, with made-up data. **No employer data is used, and the plant is fictional.**
 
+![Overview page](docs/img/overview.jpg)
+
+| Downtime | Energy |
+|---|---|
+| ![Downtime page](docs/img/downtime.jpg) | ![Energy page](docs/img/energy.jpg) |
+
 ## Who it is for and what they can answer
 | Reader | Question | Where |
 |---|---|---|
@@ -49,15 +55,17 @@ createdb plant_ops
 psql -d plant_ops -f sql/run_all.sql
 ```
 
-The last step prints the data-quality checks. Compare them, and the view results, with [docs/expected_results.md](docs/expected_results.md). Then build the report with [powerbi/BUILD_GUIDE.md](powerbi/BUILD_GUIDE.md).
+The last step prints the data-quality checks. Compare them, and the view results, with [docs/expected_results.md](docs/expected_results.md); `sql/verify_results.sql` prints all of them.
+
+Then open `powerbi/plant-operations-dashboard.pbip` in Power BI Desktop and click **Refresh**. The report is stored as a Power BI project, so the model and every visual are readable text files. The data isn't stored in Git, and the first refresh loads it from PostgreSQL. [powerbi/BUILD_GUIDE.md](powerbi/BUILD_GUIDE.md) explains how the same report is built from scratch.
 
 ## Repository layout
 | Path | Content |
 |---|---|
 | `data/` | Generator, raw CSVs, calendar and unit reference |
 | `sql/` | Schema, load, transform, reporting views, quality checks |
-| `powerbi/` | DAX measures and step-by-step build guide |
-| `docs/` | Walkthrough, data dictionary, expected results |
+| `powerbi/` | Power BI project (model and three report pages), DAX measures, build guide |
+| `docs/` | Walkthrough, data dictionary, expected results, screenshots |
 
 ## Limits
 - The data is generated. Patterns such as the winter gas cuts and higher energy use on restart days are built into the generator. The report finds them again; it doesn't discover anything new about real plants.

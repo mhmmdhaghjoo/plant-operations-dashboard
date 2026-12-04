@@ -1,4 +1,6 @@
-# Power BI local cache and backups
+# Power BI: the report lives in the PBIP folders (text). Data cache, local settings
+# and binary .pbix copies stay out of Git.
+*.pbix
 *.pbix.bak
 .pbi/
 *.abf

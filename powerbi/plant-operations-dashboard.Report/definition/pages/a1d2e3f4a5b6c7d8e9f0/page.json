@@ -1,0 +1,65 @@
+{
+  "name": "a1d2e3f4a5b6c7d8e9f0",
+  "displayOption": "FitToPage",
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_downtime_event"
+              }
+            },
+            "Property": "is_planned"
+          }
+        },
+        "name": "unplannedOnly",
+        "type": "Categorical",
+        "filter": {
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "is_planned"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ],
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "fact_downtime_event",
+              "Type": 0
+            }
+          ],
+          "Version": 2
+        }
+      }
+    ]
+  },
+  "height": 1080,
+  "displayName": "Downtime",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json"
+}

@@ -1,6 +1,15 @@
 # Building the Power BI report
 
-The `.pbix` file is built by hand in Power BI Desktop (Windows, free). Building it yourself is the point: every step below is something an interviewer can ask about.
+**The finished report is already in the repository.** It is saved as a Power BI project (PBIP), so the model and every visual are plain text that Git can track:
+- `plant-operations-dashboard.SemanticModel/model.bim`: tables, relationships, calculated columns and measures
+- `plant-operations-dashboard.Report/definition/`: three pages (Overview, Downtime, Energy), one JSON file per visual
+
+To open it:
+1. Build the database (see the main README).
+2. Open `plant-operations-dashboard.pbip` in Power BI Desktop.
+3. Click **Refresh**. The data isn't stored in Git, so the first refresh loads it from PostgreSQL. It asks for the `postgres` password.
+
+The steps below show how the same report is built from scratch. Every step is something an interviewer can ask about.
 
 ## 1. Get data
 1. Run the SQL build first (see the main README). That creates the database `plant_ops`.
@@ -37,7 +46,11 @@ Create these relationships (single direction, one-to-many):
 - Hide the key columns in the fact tables.
 
 ## 3. Measures
-Create a table called `_Measures` (Enter data, one empty column) and add every measure from `measures.dax`. Formats:
+Create a table called `_Measures` (Enter data, one empty column). Then either:
+- **Fast:** open **TMDL view**, paste [measures.tmdl](measures.tmdl) and click **Apply**. This adds all 17 measures with formats and display folders.
+- **By hand:** add every measure from `measures.dax` with **New measure**.
+
+Then hide the empty column in `_Measures`. Formats:
 - Use percent for the `%` measures.
 - Use whole numbers with a thousands separator for tonnes.
 

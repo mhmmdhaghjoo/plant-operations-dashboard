@@ -1,0 +1,105 @@
+createOrReplace
+
+	ref table _Measures
+
+		measure 'Produced t' =
+				SUM ( fact_unit_day[produced_t] )
+			formatString: #,##0
+			displayFolder: Production
+
+		measure 'Plan t' =
+				CALCULATE (
+					SUM ( fact_plan_monthly[plan_t] ),
+					TREATAS (
+						SUMMARIZE ( dim_date, dim_date[jalali_year], dim_date[jalali_month] ),
+						fact_plan_monthly[jalali_year],
+						fact_plan_monthly[jalali_month]
+					)
+				)
+			formatString: #,##0
+			displayFolder: Production
+
+		measure 'Plan attainment %' =
+				DIVIDE ( [Produced t], [Plan t] )
+			formatString: 0.0%
+			displayFolder: Production
+
+		measure 'Gap to plan t' =
+				[Produced t] - [Plan t]
+			formatString: #,##0
+			displayFolder: Production
+
+		measure 'Produced prev Jalali month t' =
+				VAR cur = MAX ( dim_date[JalaliMonthIndex] )
+				RETURN
+					CALCULATE ( [Produced t], REMOVEFILTERS ( dim_date ), dim_date[JalaliMonthIndex] = cur - 1 )
+			formatString: #,##0
+			displayFolder: Production
+
+		measure 'Produced MoM %' =
+				DIVIDE ( [Produced t] - [Produced prev Jalali month t], [Produced prev Jalali month t] )
+			formatString: 0.0%
+			displayFolder: Production
+
+		measure 'Produced FYTD t' =
+				VAR fy = MAX ( dim_date[jalali_year] )
+				VAR lastDay = MAX ( dim_date[date_key] )
+				RETURN
+					CALCULATE ( [Produced t], REMOVEFILTERS ( dim_date ), dim_date[jalali_year] = fy, dim_date[date_key] <= lastDay )
+			formatString: #,##0
+			displayFolder: Production
+
+		measure 'Availability %' =
+				DIVIDE ( SUM ( fact_unit_day[operating_h] ), COUNTROWS ( fact_unit_day ) * 24 )
+			formatString: 0.0%
+			displayFolder: Downtime
+
+		measure 'Downtime h' =
+				SUM ( fact_downtime_daily[down_h] )
+			formatString: #,##0.0
+			displayFolder: Downtime
+
+		measure 'Unplanned downtime h' =
+				CALCULATE ( [Downtime h], fact_downtime_event[is_planned] = FALSE () )
+			formatString: #,##0.0
+			displayFolder: Downtime
+
+		measure 'Est. lost t' =
+				SUMX (
+					fact_downtime_daily,
+					fact_downtime_daily[down_h] / 24 * RELATED ( dim_unit[design_capacity_tpd] ) * 0.93
+				)
+			formatString: #,##0
+			displayFolder: Downtime
+
+		measure 'Unplanned events' =
+				CALCULATE ( DISTINCTCOUNT ( fact_downtime_daily[event_id] ), fact_downtime_event[is_planned] = FALSE () )
+			formatString: 0
+			displayFolder: Downtime
+
+		measure 'Gas knm3' =
+				SUM ( fact_unit_day[natural_gas_knm3] )
+			formatString: #,##0
+			displayFolder: Energy
+
+		measure 'Gas per t (Nm3/t)' =
+				DIVIDE ( [Gas knm3] * 1000, [Produced t] )
+			formatString: #,##0
+			displayFolder: Energy
+
+		measure 'Gas vs norm %' =
+				VAR norm = SELECTEDVALUE ( dim_unit[gas_norm_nm3_per_t] )
+				RETURN
+					IF ( norm > 0, DIVIDE ( [Gas per t (Nm3/t)], norm ) - 1 )
+			formatString: 0.0%
+			displayFolder: Energy
+
+		measure 'Power per t (kWh/t)' =
+				DIVIDE ( SUM ( fact_unit_day[power_mwh] ) * 1000, [Produced t] )
+			formatString: 0.0
+			displayFolder: Energy
+
+		measure 'Steam per t' =
+				DIVIDE ( SUM ( fact_unit_day[steam_t] ), [Produced t] )
+			formatString: 0.00
+			displayFolder: Energy
