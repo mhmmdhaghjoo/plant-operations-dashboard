@@ -1,0 +1,5 @@
+"unit_code","unit_name","product","design_capacity_tpd","gas_norm_nm3_per_t","power_norm_kwh_per_t","steam_norm_t_per_t"
+"NH3","Ammonia plant","Ammonia","1200","900","40","0"
+"UREA","Urea plant","Urea (granular)","1800","0","110","0.95"
+"HNO3","Nitric acid plant","Nitric acid","400","0","8","0"
+"AN","Ammonium nitrate plant","Ammonium nitrate","450","0","25","0.25"

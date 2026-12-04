@@ -1,0 +1,13 @@
+# Power BI local cache and backups
+*.pbix.bak
+.pbi/
+*.abf
+
+# local check output
+verify_output.txt
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

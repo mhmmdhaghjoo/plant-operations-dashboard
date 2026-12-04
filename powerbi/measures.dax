@@ -1,0 +1,90 @@
+// DAX measures for the plant-operations dashboard.
+// Model (see BUILD_GUIDE.md):
+//   dim_date 1-* fact_unit_day, dim_date 1-* fact_downtime_daily
+//   dim_unit 1-* fact_unit_day, dim_unit 1-* fact_downtime_daily, dim_unit 1-* fact_plan_monthly
+//   fact_downtime_event 1-* fact_downtime_daily   (event_id)
+//   fact_plan_monthly has NO relationship to dim_date: it is at Jalali-month grain (see [Plan t]).
+
+// ---------- calculated columns on dim_date ----------
+// JalaliMonthIndex = dim_date[jalali_year] * 12 + dim_date[jalali_month]
+// JalaliYearMonth  = FORMAT ( dim_date[jalali_year], "0" ) & "-" & FORMAT ( dim_date[jalali_month], "00" )
+//     (sort JalaliYearMonth by JalaliMonthIndex)
+
+// ---------- production ----------
+Produced t =
+SUM ( fact_unit_day[produced_t] )
+
+Plan t =
+// The plan is set per Jalali month. TREATAS passes the Jalali months visible in the
+// current date filter to the plan table, which has no relationship with dim_date.
+// Compare at month level or above; a part-month filter still returns the whole month's plan.
+CALCULATE (
+    SUM ( fact_plan_monthly[plan_t] ),
+    TREATAS (
+        SUMMARIZE ( dim_date, dim_date[jalali_year], dim_date[jalali_month] ),
+        fact_plan_monthly[jalali_year],
+        fact_plan_monthly[jalali_month]
+    )
+)
+
+Plan attainment % =
+DIVIDE ( [Produced t], [Plan t] )
+
+Gap to plan t =
+[Produced t] - [Plan t]
+
+Produced prev Jalali month t =
+// Built-in time intelligence follows the Gregorian calendar, so the
+// previous Jalali month is found with a month index instead.
+VAR cur = MAX ( dim_date[JalaliMonthIndex] )
+RETURN
+    CALCULATE ( [Produced t], REMOVEFILTERS ( dim_date ), dim_date[JalaliMonthIndex] = cur - 1 )
+
+Produced MoM % =
+DIVIDE ( [Produced t] - [Produced prev Jalali month t], [Produced prev Jalali month t] )
+
+Produced FYTD t =
+// Iranian fiscal year = Jalali year (starts 1 Farvardin, about 21 March)
+VAR fy = MAX ( dim_date[jalali_year] )
+VAR lastDay = MAX ( dim_date[date_key] )
+RETURN
+    CALCULATE ( [Produced t], REMOVEFILTERS ( dim_date ), dim_date[jalali_year] = fy, dim_date[date_key] <= lastDay )
+
+// ---------- availability and downtime ----------
+Availability % =
+DIVIDE ( SUM ( fact_unit_day[operating_h] ), COUNTROWS ( fact_unit_day ) * 24 )
+
+Downtime h =
+SUM ( fact_downtime_daily[down_h] )
+
+Unplanned downtime h =
+CALCULATE ( [Downtime h], fact_downtime_event[is_planned] = FALSE () )
+
+Est. lost t =
+// Hours down x design capacity per hour x 93 % typical running rate
+SUMX (
+    fact_downtime_daily,
+    fact_downtime_daily[down_h] / 24 * RELATED ( dim_unit[design_capacity_tpd] ) * 0.93
+)
+
+Unplanned events =
+CALCULATE ( DISTINCTCOUNT ( fact_downtime_daily[event_id] ), fact_downtime_event[is_planned] = FALSE () )
+
+// ---------- energy ----------
+Gas knm3 =
+SUM ( fact_unit_day[natural_gas_knm3] )
+
+Gas per t (Nm3/t) =
+DIVIDE ( [Gas knm3] * 1000, [Produced t] )
+
+Gas vs norm % =
+// Only meaningful for one unit at a time (the ammonia plant uses the gas)
+VAR norm = SELECTEDVALUE ( dim_unit[gas_norm_nm3_per_t] )
+RETURN
+    IF ( norm > 0, DIVIDE ( [Gas per t (Nm3/t)], norm ) - 1 )
+
+Power per t (kWh/t) =
+DIVIDE ( SUM ( fact_unit_day[power_mwh] ) * 1000, [Produced t] )
+
+Steam per t =
+DIVIDE ( SUM ( fact_unit_day[steam_t] ), [Produced t] )

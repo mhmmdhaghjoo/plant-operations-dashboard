@@ -1,0 +1,65 @@
+# Plant operations dashboard
+
+A management report for a nitrogen-fertilizer plant: production against plan, downtime and energy use. It is built with PostgreSQL and Power BI on two years of synthetic data.
+
+I worked for several years on databases and reporting in the petrochemical industry. This project rebuilds that kind of reporting from scratch, in the open, with made-up data. **No employer data is used, and the plant is fictional.**
+
+## Who it is for and what they can answer
+| Reader | Question | Where |
+|---|---|---|
+| Plant manager | Are we on plan this month? If not, which unit and why? | Overview page |
+| Maintenance manager | Which failures cost the most tonnes? | Downtime page (Pareto by lost tonnes) |
+| Energy / technical manager | Why is gas per tonne above the norm? | Energy page |
+
+## What the data shows
+These figures come from the synthetic data set:
+- Ammonia and urea finish each year **2–3 % below plan**. The worst months are Azar and Dey (December–January).
+- The largest unplanned loss is **winter feed-gas curtailment**: about 22,000 t in FY 1403. That is more than all mechanical failures together (about 13,600 t). This makes it a planning issue, not a maintenance issue.
+- **Instrumentation trips** are the most frequent stops (21 in FY 1403), but they are short. **Mechanical** failures cost more tonnes.
+- On days with a stop or restart, the ammonia plant uses **about 10 % more gas per tonne** (991 vs 905 Nm³/t).
+
+[docs/walkthrough.md](docs/walkthrough.md) covers the main table, the decisions each page supports, and the hardest problem in the project: Jalali and Gregorian calendars in one model.
+
+## How it works
+```
+data/generate_data.ps1        synthetic source files (seed 42)
+        │
+        ▼
+data/raw/*.csv  ──\copy──▶  staging schema (text, as exported)
+                                │  03_transform.sql: Persian digits → Latin,
+                                │  unit codes normalised, duplicates removed,
+                                │  Jalali text dates joined to the calendar,
+                                │  stops split into daily hours
+                                ▼
+                           core schema (star schema + views)
+                                │
+                                ▼
+                    Power BI: model, DAX measures, 3 pages
+```
+
+## Run it
+You need PostgreSQL 14 or later (with `psql`) and Power BI Desktop. The CSV files are already in the repository, so the generator only has to run if you want to change the data.
+
+```powershell
+# optional: regenerate the data
+powershell -ExecutionPolicy Bypass -File data\generate_data.ps1
+
+# build the database (run from the repository root)
+createdb plant_ops
+psql -d plant_ops -f sql/run_all.sql
+```
+
+The last step prints the data-quality checks. Compare them, and the view results, with [docs/expected_results.md](docs/expected_results.md). Then build the report with [powerbi/BUILD_GUIDE.md](powerbi/BUILD_GUIDE.md).
+
+## Repository layout
+| Path | Content |
+|---|---|
+| `data/` | Generator, raw CSVs, calendar and unit reference |
+| `sql/` | Schema, load, transform, reporting views, quality checks |
+| `powerbi/` | DAX measures and step-by-step build guide |
+| `docs/` | Walkthrough, data dictionary, expected results |
+
+## Limits
+- The data is generated. Patterns such as the winter gas cuts and higher energy use on restart days are built into the generator. The report finds them again; it doesn't discover anything new about real plants.
+- Lost tonnes are an estimate: hours down × design capacity × 93 %.
+- The plan is compared at Jalali-month level. A part-month filter still shows the whole month's plan.
