@@ -1,0 +1,67 @@
+{
+  "position": {
+    "width": 452,
+    "y": 124,
+    "z": 1700,
+    "x": 500,
+    "tabOrder": 17,
+    "height": 140
+  },
+  "name": "00001100000062c9612b",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "visual": {
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Unplanned downtime h"
+                }
+              },
+              "nativeQueryRef": "Unplanned downtime h",
+              "displayName": "Hours down",
+              "queryRef": "_Measures.Unplanned downtime h"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "card",
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

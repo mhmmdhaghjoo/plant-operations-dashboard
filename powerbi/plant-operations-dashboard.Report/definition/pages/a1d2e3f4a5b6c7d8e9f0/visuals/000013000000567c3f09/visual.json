@@ -1,0 +1,67 @@
+{
+  "position": {
+    "width": 452,
+    "y": 124,
+    "z": 1900,
+    "x": 1436,
+    "tabOrder": 19,
+    "height": 140
+  },
+  "name": "000013000000567c3f09",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "visual": {
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Lost t per event"
+                }
+              },
+              "nativeQueryRef": "Lost t per event",
+              "displayName": "Average loss per stop (t)",
+              "queryRef": "_Measures.Lost t per event"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "card",
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

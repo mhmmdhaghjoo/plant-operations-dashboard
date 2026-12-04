@@ -24,6 +24,12 @@ These figures come from the synthetic data set:
 - **Instrumentation trips** are the most frequent stops (21 in FY 1403), but they are short. **Mechanical** failures cost more tonnes.
 - On days with a stop or restart, the ammonia plant uses **about 10 % more gas per tonne** (991 vs 905 Nm³/t).
 
+## Report design
+- Each page answers one manager's question and uses the same layout: a header band with slicers, a row of KPI cards, two main charts, then the detail and a short text box with the findings.
+- A custom theme (`PlantOps.json`) sets the colours and the card style. Red, amber and teal mean the same thing on every page: below plan, close to plan, on plan.
+- Colour rules are DAX measures (`[Attainment color]`, `[Gap color]`), so the thresholds live in one place in the model.
+- Visuals beyond bar charts: a KPI visual with the monthly trend against the goal, a Pareto with a cumulative-share line, and a bubble chart that separates frequent short stops from rare costly ones.
+
 [docs/walkthrough.md](docs/walkthrough.md) covers the main table, the decisions each page supports, and the hardest problem in the project: Jalali and Gregorian calendars in one model.
 
 ## How it works

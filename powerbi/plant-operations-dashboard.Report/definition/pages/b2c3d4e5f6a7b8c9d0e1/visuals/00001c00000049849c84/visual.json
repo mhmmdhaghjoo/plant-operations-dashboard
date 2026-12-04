@@ -1,0 +1,54 @@
+{
+  "position": {
+    "width": 452,
+    "y": 124,
+    "z": 2800,
+    "x": 968,
+    "tabOrder": 28,
+    "height": 140
+  },
+  "name": "00001c00000049849c84",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "visual": {
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Restart gas penalty %"
+                }
+              },
+              "nativeQueryRef": "Restart gas penalty %",
+              "displayName": "Extra gas per tonne on stop/restart days",
+              "queryRef": "_Measures.Restart gas penalty %"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "card",
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -88,3 +88,36 @@ DIVIDE ( SUM ( fact_unit_day[power_mwh] ) * 1000, [Produced t] )
 
 Steam per t =
 DIVIDE ( SUM ( fact_unit_day[steam_t] ), [Produced t] )
+
+// ---------- added in the v2 report design ----------
+Pareto cumulative % =
+// Cumulative share of lost tonnes for the causes visible in the chart, largest cause first.
+VAR cur = [Est. lost t]
+VAR tbl = ADDCOLUMNS ( ALLSELECTED ( fact_downtime_event[cause_category] ), "@lost", [Est. lost t] )
+VAR total = SUMX ( tbl, [@lost] )
+RETURN
+    IF ( NOT ISBLANK ( cur ), DIVIDE ( SUMX ( FILTER ( tbl, [@lost] >= cur ), [@lost] ), total ) )
+
+Lost t per event =
+DIVIDE ( [Est. lost t], [Unplanned events] )
+
+Gas norm (Nm3/t) =
+VAR n = SELECTEDVALUE ( dim_unit[gas_norm_nm3_per_t] )
+RETURN IF ( n > 0 && NOT ISBLANK ( [Produced t] ), n )
+
+Restart days =
+CALCULATE ( COUNTROWS ( fact_unit_day ), fact_unit_day[day_type] = "Stop or restart that day", fact_unit_day[produced_t] > 0 )
+
+Restart gas penalty % =
+VAR fullDay = CALCULATE ( [Gas per t (Nm3/t)], fact_unit_day[day_type] = "Full day running" )
+VAR restart = CALCULATE ( [Gas per t (Nm3/t)], fact_unit_day[day_type] = "Stop or restart that day" )
+RETURN DIVIDE ( restart - fullDay, fullDay )
+
+// ---------- conditional formatting (used as "field value" colours) ----------
+Attainment color =
+VAR a = [Plan attainment %]
+RETURN
+    SWITCH ( TRUE (), ISBLANK ( a ), BLANK (), a < 0.9, "#D1495B", a < 0.98, "#E9A23B", "#2A9D8F" )
+
+Gap color =
+IF ( [Gap to plan t] < 0, "#D1495B", "#2A9D8F" )

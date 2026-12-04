@@ -1,0 +1,67 @@
+{
+  "position": {
+    "width": 452,
+    "y": 124,
+    "z": 1800,
+    "x": 968,
+    "tabOrder": 18,
+    "height": 140
+  },
+  "name": "00001200000009d62f28",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "visual": {
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Est. lost t"
+                }
+              },
+              "nativeQueryRef": "Est. lost t",
+              "displayName": "Estimated lost production (t)",
+              "queryRef": "_Measures.Est. lost t"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "card",
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

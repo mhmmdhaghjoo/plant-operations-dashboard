@@ -1,0 +1,54 @@
+{
+  "position": {
+    "width": 340,
+    "y": 124,
+    "z": 500,
+    "x": 468,
+    "tabOrder": 5,
+    "height": 140
+  },
+  "name": "00000500000007dd0ce7",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "visual": {
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Plan attainment %"
+                }
+              },
+              "nativeQueryRef": "Plan attainment %",
+              "displayName": "Plan attainment",
+              "queryRef": "_Measures.Plan attainment %"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "card",
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

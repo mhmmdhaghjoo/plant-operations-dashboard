@@ -2120,6 +2120,70 @@
             "expression": "DIVIDE ( SUM ( fact_unit_day[steam_t] ), [Produced t] )",
             "formatString": "0.00",
             "lineageTag": "07c49ea6-0673-498e-9a3a-180742e2ecd1"
+          },
+          {
+            "name": "Pareto cumulative %",
+            "displayFolder": "Downtime",
+            "expression": [
+              "VAR cur = [Est. lost t]",
+              "VAR tbl = ADDCOLUMNS ( ALLSELECTED ( fact_downtime_event[cause_category] ), \"@lost\", [Est. lost t] )",
+              "VAR total = SUMX ( tbl, [@lost] )",
+              "RETURN",
+              "\tIF ( NOT ISBLANK ( cur ), DIVIDE ( SUMX ( FILTER ( tbl, [@lost] >= cur ), [@lost] ), total ) )"
+            ],
+            "formatString": "0%",
+            "lineageTag": "0450d90c-e6dc-4ece-b16e-5527ad8a7512"
+          },
+          {
+            "name": "Lost t per event",
+            "displayFolder": "Downtime",
+            "expression": "DIVIDE ( [Est. lost t], [Unplanned events] )",
+            "formatString": "#,##0",
+            "lineageTag": "6145a3e5-ced7-4e08-818f-d431117be0df"
+          },
+          {
+            "name": "Gas norm (Nm3/t)",
+            "displayFolder": "Energy",
+            "expression": [
+              "VAR n = SELECTEDVALUE ( dim_unit[gas_norm_nm3_per_t] )",
+              "RETURN IF ( n > 0 && NOT ISBLANK ( [Produced t] ), n )"
+            ],
+            "formatString": "#,##0",
+            "lineageTag": "899cd538-7efc-4874-9cf4-b2f1af225e36"
+          },
+          {
+            "name": "Restart days",
+            "displayFolder": "Energy",
+            "expression": "CALCULATE ( COUNTROWS ( fact_unit_day ), fact_unit_day[day_type] = \"Stop or restart that day\", fact_unit_day[produced_t] > 0 )",
+            "formatString": "0",
+            "lineageTag": "857563d8-7ff7-49cc-897e-f2d583eda46e"
+          },
+          {
+            "name": "Restart gas penalty %",
+            "displayFolder": "Energy",
+            "expression": [
+              "VAR fullDay = CALCULATE ( [Gas per t (Nm3/t)], fact_unit_day[day_type] = \"Full day running\" )",
+              "VAR restart = CALCULATE ( [Gas per t (Nm3/t)], fact_unit_day[day_type] = \"Stop or restart that day\" )",
+              "RETURN DIVIDE ( restart - fullDay, fullDay )"
+            ],
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "lineageTag": "977f0987-1b9c-48d4-a7ea-b65ba9fec660"
+          },
+          {
+            "name": "Attainment color",
+            "displayFolder": "Formatting",
+            "expression": [
+              "VAR a = [Plan attainment %]",
+              "RETURN",
+              "\tSWITCH ( TRUE (), ISBLANK ( a ), BLANK (), a < 0.9, \"#D1495B\", a < 0.98, \"#E9A23B\", \"#2A9D8F\" )"
+            ],
+            "lineageTag": "5027eaba-7ce9-4ad7-9560-35b1a6ee93ca"
+          },
+          {
+            "name": "Gap color",
+            "displayFolder": "Formatting",
+            "expression": "IF ( [Gap to plan t] < 0, \"#D1495B\", \"#2A9D8F\" )",
+            "lineageTag": "ba975c9c-bb74-41f5-a287-aa4e15996053"
           }
         ],
         "partitions": [

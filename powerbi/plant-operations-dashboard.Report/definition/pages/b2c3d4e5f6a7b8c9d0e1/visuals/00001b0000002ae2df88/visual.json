@@ -1,0 +1,54 @@
+{
+  "position": {
+    "width": 452,
+    "y": 124,
+    "z": 2700,
+    "x": 500,
+    "tabOrder": 27,
+    "height": 140
+  },
+  "name": "00001b0000002ae2df88",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "visual": {
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Gas vs norm %"
+                }
+              },
+              "nativeQueryRef": "Gas vs norm %",
+              "displayName": "Above design norm",
+              "queryRef": "_Measures.Gas vs norm %"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "card",
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -103,3 +103,43 @@ createOrReplace
 				DIVIDE ( SUM ( fact_unit_day[steam_t] ), [Produced t] )
 			formatString: 0.00
 			displayFolder: Energy
+
+		measure 'Pareto cumulative %' =
+				VAR cur = [Est. lost t]
+				VAR tbl = ADDCOLUMNS ( ALLSELECTED ( fact_downtime_event[cause_category] ), "@lost", [Est. lost t] )
+				VAR total = SUMX ( tbl, [@lost] )
+				RETURN
+					IF ( NOT ISBLANK ( cur ), DIVIDE ( SUMX ( FILTER ( tbl, [@lost] >= cur ), [@lost] ), total ) )
+			formatString: 0%
+			displayFolder: Downtime
+
+		measure 'Lost t per event' = DIVIDE ( [Est. lost t], [Unplanned events] )
+			formatString: #,##0
+			displayFolder: Downtime
+
+		measure 'Gas norm (Nm3/t)' =
+				VAR n = SELECTEDVALUE ( dim_unit[gas_norm_nm3_per_t] )
+				RETURN IF ( n > 0 && NOT ISBLANK ( [Produced t] ), n )
+			formatString: #,##0
+			displayFolder: Energy
+
+		measure 'Restart days' =
+				CALCULATE ( COUNTROWS ( fact_unit_day ), fact_unit_day[day_type] = "Stop or restart that day", fact_unit_day[produced_t] > 0 )
+			formatString: 0
+			displayFolder: Energy
+
+		measure 'Restart gas penalty %' =
+				VAR fullDay = CALCULATE ( [Gas per t (Nm3/t)], fact_unit_day[day_type] = "Full day running" )
+				VAR restart = CALCULATE ( [Gas per t (Nm3/t)], fact_unit_day[day_type] = "Stop or restart that day" )
+				RETURN DIVIDE ( restart - fullDay, fullDay )
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: Energy
+
+		measure 'Attainment color' =
+				VAR a = [Plan attainment %]
+				RETURN
+					SWITCH ( TRUE (), ISBLANK ( a ), BLANK (), a < 0.9, "#D1495B", a < 0.98, "#E9A23B", "#2A9D8F" )
+			displayFolder: Formatting
+
+		measure 'Gap color' = IF ( [Gap to plan t] < 0, "#D1495B", "#2A9D8F" )
+			displayFolder: Formatting

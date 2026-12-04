@@ -1,0 +1,54 @@
+{
+  "position": {
+    "width": 452,
+    "y": 124,
+    "z": 2900,
+    "x": 1436,
+    "tabOrder": 29,
+    "height": 140
+  },
+  "name": "00001d000000397f7b67",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "visual": {
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Power per t (kWh/t)"
+                }
+              },
+              "nativeQueryRef": "Power per t (kWh/t)",
+              "displayName": "Power per tonne (kWh/t)",
+              "queryRef": "_Measures.Power per t (kWh/t)"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "card",
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

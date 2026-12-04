@@ -1,0 +1,54 @@
+{
+  "position": {
+    "width": 452,
+    "y": 124,
+    "z": 2600,
+    "x": 32,
+    "tabOrder": 26,
+    "height": 140
+  },
+  "name": "00001a0000007319e79d",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "visual": {
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Gas per t (Nm3/t)"
+                }
+              },
+              "nativeQueryRef": "Gas per t (Nm3/t)",
+              "displayName": "Gas per tonne (Nm3/t)",
+              "queryRef": "_Measures.Gas per t (Nm3/t)"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "card",
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
