@@ -1,5 +1,7 @@
 # Plant operations dashboard
 
+**English** · [Deutsch](README.de.md)
+
 > Case study: [mhmmdhaghjoo.github.io/plant-operations](https://mhmmdhaghjoo.github.io/plant-operations/) · Author: [Mohammad Haghjoo](https://www.linkedin.com/in/mhmmdhaghjoo/) on LinkedIn
 
 A management report for a nitrogen-fertilizer plant: production against plan, downtime and energy use. It is built with PostgreSQL and Power BI on two years of synthetic data.
