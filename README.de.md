@@ -4,7 +4,7 @@
 
 > Fallstudie: [mhmmdhaghjoo.github.io/de/plant-operations](https://mhmmdhaghjoo.github.io/de/plant-operations/) · Autor: [Mohammad Haghjoo](https://www.linkedin.com/in/mhmmdhaghjoo/) auf LinkedIn
 
-Ein Management-Bericht für ein Stickstoffdünger-Werk: Produktion gegen Plan, Stillstände und Energieverbrauch. Gebaut mit PostgreSQL und Power BI auf zwei Jahren synthetischer Daten.
+Ein Management-Bericht für ein Stickstoffdünger-Werk: Produktion gegen Plan, Stillstände und Energieverbrauch. Erstellt mit PostgreSQL und Power BI auf zwei Jahren synthetischer Daten.
 
 Ich habe mehrere Jahre an Datenbanken und Reporting in der Petrochemie gearbeitet. Dieses Projekt baut diese Art von Reporting neu und öffentlich auf, mit erfundenen Daten. **Es werden keine Daten eines Arbeitgebers verwendet, und das Werk ist fiktiv.**
 
@@ -25,7 +25,7 @@ Ich habe mehrere Jahre an Datenbanken und Reporting in der Petrochemie gearbeite
 Diese Zahlen stammen aus dem synthetischen Datensatz:
 - Ammoniak und Harnstoff schließen jedes Jahr **2–3 % unter Plan** ab. Die schlechtesten Monate sind Azar und Dey (Dezember bis Januar).
 - Der größte ungeplante Verlust ist die **Kürzung des Erdgases im Winter**: etwa 22.000 t im Geschäftsjahr 1403. Das ist mehr als alle mechanischen Ausfälle zusammen (etwa 13.600 t). Es ist also ein Planungsproblem, kein Instandhaltungsproblem.
-- **Auslösungen der Messtechnik** sind die häufigsten Stillstände (21 im Geschäftsjahr 1403), aber sie sind kurz. **Mechanische** Ausfälle kosten mehr Tonnen.
+- **Störungen der MSR-Technik** sind die häufigsten Stillstände (21 im Geschäftsjahr 1403), aber sie sind kurz. **Mechanische** Ausfälle kosten mehr Tonnen.
 - An Tagen mit Stillstand oder Wiederanfahren verbraucht die Ammoniakanlage **etwa 10 % mehr Gas pro Tonne** (991 statt 905 Nm³/t).
 
 ## Berichtsdesign
@@ -67,7 +67,7 @@ psql -d plant_ops -f sql/run_all.sql
 
 Der letzte Schritt gibt die Datenqualitätsprüfungen aus. Vergleiche sie und die Ergebnisse der Views mit [docs/expected_results.md](docs/expected_results.md); `sql/verify_results.sql` gibt alle aus.
 
-Danach `powerbi/plant-operations-dashboard.pbip` in Power BI Desktop öffnen und auf **Aktualisieren** klicken. Der Bericht ist als Power-BI-Projekt gespeichert, das Modell und jedes Visual sind also lesbare Textdateien. Die Daten liegen nicht in Git; die erste Aktualisierung lädt sie aus PostgreSQL. [powerbi/BUILD_GUIDE.md](powerbi/BUILD_GUIDE.md) (Englisch) erklärt, wie derselbe Bericht von Grund auf gebaut wird.
+Danach `powerbi/plant-operations-dashboard.pbip` in Power BI Desktop öffnen und auf **Aktualisieren** klicken. Der Bericht ist als Power-BI-Projekt gespeichert, das Modell und jedes Visual sind also lesbare Textdateien. Die Daten liegen nicht in Git; die erste Aktualisierung lädt sie aus PostgreSQL. [powerbi/BUILD_GUIDE.md](powerbi/BUILD_GUIDE.md) (Englisch) erklärt, wie derselbe Bericht von Grund auf erstellt wird.
 
 ## Aufbau des Repositorys
 | Pfad | Inhalt |
