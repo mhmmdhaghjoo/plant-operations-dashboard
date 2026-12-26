@@ -36,7 +36,7 @@ WITH expected (fy, unit_code, produced_t, attainment_pct, availability_pct) AS (
         (1403, 'HNO3', 128029, 99.7, 94.2), (1403, 'AN', 145827, 100.8, 95.5)
     ) v (fy, unit_code, produced_t, attainment_pct, availability_pct)
 ), production AS (
-    SELECT jalali_year, unit_code, SUM(produced_t) AS produced_t,
+    SELECT jalali_year, unit_code, CAST(SUM(produced_t) AS decimal(12,1)) AS produced_t,
            CAST(100 * SUM(produced_t) / SUM(plan_t) AS decimal(6,1)) AS attainment_pct
     FROM core.v_plan_attainment_monthly GROUP BY jalali_year, unit_code
 ), availability AS (
@@ -63,7 +63,8 @@ WITH expected (cause_category, events, down_h, est_lost_t) AS (
         ('Instrumentation', 21, 100.4, 4322), ('Process upset', 11, 52.6, 2425)
     ) v (cause_category, events, down_h, est_lost_t)
 ), actual AS (
-    SELECT cause_category, SUM(events) AS events, SUM(down_h) AS down_h, SUM(est_lost_t) AS est_lost_t
+    SELECT cause_category, SUM(events) AS events, CAST(SUM(down_h) AS decimal(12,1)) AS down_h,
+           CAST(SUM(est_lost_t) AS decimal(12,1)) AS est_lost_t
     FROM core.v_downtime_pareto WHERE jalali_year = 1403 AND is_planned = 0 GROUP BY cause_category
 )
 INSERT INTO @differences
