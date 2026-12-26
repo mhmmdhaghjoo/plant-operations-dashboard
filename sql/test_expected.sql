@@ -21,7 +21,7 @@ FROM (VALUES
     ('duplicate rows removed',   50, (SELECT COUNT(*) FROM staging.production_shift_log)
                                    - (SELECT SUM(shift_rows) FROM core.fact_production_daily)),
     ('dates in Persian digits', 335, (SELECT COUNT(*) FROM staging.production_shift_log
-                                      WHERE TRIM(jalali_date) COLLATE Latin1_General_100_BIN2
+                                      WHERE CAST(TRIM(jalali_date) AS nvarchar(50)) COLLATE Latin1_General_100_BIN2
                                          <> staging.latin_digits(jalali_date) COLLATE Latin1_General_100_BIN2)),
     ('unit-days without 3 shifts', 0, (SELECT COUNT(*) FROM core.fact_production_daily WHERE shift_rows <> 3))
 ) e (item, expected, actual)

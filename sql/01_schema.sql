@@ -19,7 +19,8 @@ GO
 
 -- ---------- staging ----------
 CREATE TABLE staging.production_shift_log (
-    jalali_date nvarchar(50), shift nvarchar(50), unit nvarchar(50), produced_t nvarchar(50)
+    jalali_date varchar(50) COLLATE Latin1_General_100_CI_AS_SC_UTF8,   -- UTF-8: some dates have Persian digits
+    shift nvarchar(50), unit nvarchar(50), produced_t nvarchar(50)
 );
 CREATE TABLE staging.energy_daily (
     reading_date nvarchar(50), unit_code nvarchar(50), natural_gas_knm3 nvarchar(50), power_mwh nvarchar(50),
