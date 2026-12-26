@@ -1,3 +1,6 @@
 # The PowerShell generator only creates the sample data; count the SQL as the project language.
 *.ps1 linguist-detectable=false
 *.sql linguist-detectable=true
+
+# BULK INSERT expects LF line endings in the data files, on Windows too.
+*.csv text eol=lf

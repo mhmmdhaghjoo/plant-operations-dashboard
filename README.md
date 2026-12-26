@@ -4,7 +4,7 @@
 
 > Case study: [mhmmdhaghjoo.github.io/plant-operations](https://mhmmdhaghjoo.github.io/plant-operations/) · Author: [Mohammad Haghjoo](https://www.linkedin.com/in/mhmmdhaghjoo/) on LinkedIn
 
-A management report for a nitrogen-fertilizer plant: production against plan, downtime and energy use. It is built with PostgreSQL and Power BI on two years of synthetic data.
+A management report for a nitrogen-fertilizer plant: production against plan, downtime and energy use. It is built with SQL Server (T-SQL) and Power BI on two years of synthetic data.
 
 I worked for several years on databases and reporting in the petrochemical industry. This project rebuilds that kind of reporting from scratch, in the open, with made-up data. **No employer data is used, and the plant is fictional.**
 
@@ -41,7 +41,7 @@ These figures come from the synthetic data set:
 data/generate_data.ps1        synthetic source files (seed 42)
         │
         ▼
-data/raw/*.csv  ──\copy──▶  staging schema (text, as exported)
+data/raw/*.csv  ─BULK INSERT▶  staging schema (text, as exported)
                                 │  03_transform.sql: Persian digits → Latin,
                                 │  unit codes normalised, duplicates removed,
                                 │  Jalali text dates joined to the calendar,
@@ -54,20 +54,19 @@ data/raw/*.csv  ──\copy──▶  staging schema (text, as exported)
 ```
 
 ## Run it
-You need PostgreSQL 14 or later (with `psql`) and Power BI Desktop. The CSV files are already in the repository, so the generator only has to run if you want to change the data.
+You need SQL Server 2022 (the free Developer edition is enough, with `sqlcmd`) and Power BI Desktop. The CSV files are already in the repository, so the generator only has to run if you want to change the data.
 
 ```powershell
 # optional: regenerate the data
 powershell -ExecutionPolicy Bypass -File data\generate_data.ps1
 
 # build the database (run from the repository root)
-createdb plant_ops
-psql -d plant_ops -f sql/run_all.sql
+sqlcmd -S localhost -E -C -b -i sql/run_all.sql -v DataDir="$PWD\data"
 ```
 
-The last step prints the data-quality checks. Compare them, and the view results, with [docs/expected_results.md](docs/expected_results.md); `sql/verify_results.sql` prints all of them.
+The last step prints the data-quality checks. Compare them, and the view results, with [docs/expected_results.md](docs/expected_results.md); `sql/verify_results.sql` prints all of them and `sql/test_expected.sql` compares them. SQL Server reads the CSV files itself (`BULK INSERT`), so its service account needs read access to the `data` folder. GitHub Actions builds and compares everything on every push in a temporary SQL Server 2022 container.
 
-Then open `powerbi/plant-operations-dashboard.pbip` in Power BI Desktop and click **Refresh**. The report is stored as a Power BI project, so the model and every visual are readable text files. The data isn't stored in Git, and the first refresh loads it from PostgreSQL. [powerbi/BUILD_GUIDE.md](powerbi/BUILD_GUIDE.md) explains how the same report is built from scratch.
+Then open `powerbi/plant-operations-dashboard.pbip` in Power BI Desktop and click **Refresh**. The report is stored as a Power BI project, so the model and every visual are readable text files. The data isn't stored in Git, and the first refresh loads it from SQL Server. [powerbi/BUILD_GUIDE.md](powerbi/BUILD_GUIDE.md) explains how the same report is built from scratch.
 
 ## Repository layout
 | Path | Content |
