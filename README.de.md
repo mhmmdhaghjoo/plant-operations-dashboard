@@ -1,6 +1,6 @@
 # Plant operations dashboard
 
-[English](README.md) · **Deutsch**
+[English](README.md) · **Deutsch** · [![tests](https://github.com/mhmmdhaghjoo/plant-operations-dashboard/actions/workflows/sql.yml/badge.svg)](https://github.com/mhmmdhaghjoo/plant-operations-dashboard/actions/workflows/sql.yml)
 
 > Fallstudie: [mhmmdhaghjoo.github.io/de/plant-operations](https://mhmmdhaghjoo.github.io/de/plant-operations/) · Autor: [Mohammad Haghjoo](https://www.linkedin.com/in/mhmmdhaghjoo/) auf LinkedIn
 
