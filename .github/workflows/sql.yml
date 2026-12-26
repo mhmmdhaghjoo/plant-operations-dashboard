@@ -26,6 +26,8 @@ jobs:
           done
           docker logs mssql | tail -40
           exit 1
+      - name: Probe
+        run: docker exec -w /repo -e SQLCMDPASSWORD mssql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -W -i sql/probe.sql
       - name: Build the database
         run: docker exec -w /repo -e SQLCMDPASSWORD mssql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -W -i sql/run_all.sql -v DataDir="/repo/data"
       - name: Print the results
