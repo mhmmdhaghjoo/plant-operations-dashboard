@@ -332,7 +332,7 @@
             "source": {
               "expression": [
                 "let",
-                "    Source = PostgreSQL.Database(\"localhost\", \"plant_ops\"),",
+                "    Source = Sql.Database(\"localhost\", \"plant_ops\"),",
                 "    core_dim_date = Source{[Schema=\"core\",Item=\"dim_date\"]}[Data]",
                 "in",
                 "    core_dim_date"
@@ -681,7 +681,7 @@
             "source": {
               "expression": [
                 "let",
-                "    Source = PostgreSQL.Database(\"localhost\", \"plant_ops\"),",
+                "    Source = Sql.Database(\"localhost\", \"plant_ops\"),",
                 "    core_dim_unit = Source{[Schema=\"core\",Item=\"dim_unit\"]}[Data]",
                 "in",
                 "    core_dim_unit"
@@ -952,7 +952,7 @@
             "source": {
               "expression": [
                 "let",
-                "    Source = PostgreSQL.Database(\"localhost\", \"plant_ops\"),",
+                "    Source = Sql.Database(\"localhost\", \"plant_ops\"),",
                 "    core_v_unit_day = Source{[Schema=\"core\",Item=\"v_unit_day\"]}[Data]",
                 "in",
                 "    core_v_unit_day"
@@ -1045,7 +1045,7 @@
             "source": {
               "expression": [
                 "let",
-                "    Source = PostgreSQL.Database(\"localhost\", \"plant_ops\"),",
+                "    Source = Sql.Database(\"localhost\", \"plant_ops\"),",
                 "    core_fact_downtime_daily = Source{[Schema=\"core\",Item=\"fact_downtime_daily\"]}[Data]",
                 "in",
                 "    core_fact_downtime_daily"
@@ -1226,7 +1226,7 @@
             "source": {
               "expression": [
                 "let",
-                "    Source = PostgreSQL.Database(\"localhost\", \"plant_ops\"),",
+                "    Source = Sql.Database(\"localhost\", \"plant_ops\"),",
                 "    core_fact_downtime_event = Source{[Schema=\"core\",Item=\"fact_downtime_event\"]}[Data]",
                 "in",
                 "    core_fact_downtime_event"
@@ -1728,7 +1728,7 @@
             "source": {
               "expression": [
                 "let",
-                "    Source = PostgreSQL.Database(\"localhost\", \"plant_ops\"),",
+                "    Source = Sql.Database(\"localhost\", \"plant_ops\"),",
                 "    core_fact_plan_monthly = Source{[Schema=\"core\",Item=\"fact_plan_monthly\"]}[Data]",
                 "in",
                 "    core_fact_plan_monthly"
