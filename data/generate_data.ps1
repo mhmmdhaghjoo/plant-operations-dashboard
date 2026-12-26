@@ -168,9 +168,9 @@ $plan = foreach ($u in $units) { foreach ($g in ($cal | Group-Object jalali_year
         plan_t = [Math]::Round($u.cap * $planRate * ($g.Count - $taDays) / 100) * 100 } } }
 $plan | Export-Csv (Join-Path $rawDir 'production_plan_monthly.csv') -NoTypeInformation -Encoding UTF8
 
-# Export-Csv in PS 5.1 writes a BOM; strip it so PostgreSQL's COPY reads clean headers
+# Export-Csv in PS 5.1 writes a BOM; strip it and use LF line endings, as sql/02_load_staging.sql expects
 Get-ChildItem $rawDir, $refDir -Filter *.csv | ForEach-Object {
-    $t = [IO.File]::ReadAllText($_.FullName, [Text.Encoding]::UTF8)
+    $t = [IO.File]::ReadAllText($_.FullName, [Text.Encoding]::UTF8).Replace("`r`n", "`n")
     [IO.File]::WriteAllText($_.FullName, $t, (New-Object Text.UTF8Encoding $false))
 }
 

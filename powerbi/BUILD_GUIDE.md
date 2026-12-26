@@ -7,16 +7,16 @@
 To open it:
 1. Build the database (see the main README).
 2. Open `plant-operations-dashboard.pbip` in Power BI Desktop.
-3. Click **Refresh**. The data isn't stored in Git, so the first refresh loads it from PostgreSQL. It asks for the `postgres` password.
+3. Click **Refresh**. The data isn't stored in Git, so the first refresh loads it from SQL Server. Sign in with your Windows account.
 
 The steps below show how the same report is built from scratch. Every step is something an interviewer can ask about.
 
 ## 1. Get data
 1. Run the SQL build first (see the main README). That creates the database `plant_ops`.
-2. In Power BI Desktop, choose **Get data → PostgreSQL database**. Server: `localhost`, database: `plant_ops`, mode: **Import**.
+2. In Power BI Desktop, choose **Get data → SQL Server database**. Server: `localhost`, database: `plant_ops`, mode: **Import**.
 3. Load these objects and rename them as shown:
 
-| PostgreSQL object | Name in Power BI |
+| SQL Server object | Name in Power BI |
 |---|---|
 | `core.dim_date` | dim_date |
 | `core.dim_unit` | dim_unit |
@@ -25,7 +25,7 @@ The steps below show how the same report is built from scratch. Every step is so
 | `core.fact_downtime_event` | fact_downtime_event |
 | `core.fact_plan_monthly` | fact_plan_monthly |
 
-If Power BI asks for an Npgsql driver, current Power BI Desktop versions include it. Older versions need the Npgsql installer.
+If Power BI warns that the connection is not encrypted, a local test server without a certificate is the reason; accept it only for `localhost`.
 
 ## 2. Model
 Create these relationships (single direction, one-to-many):

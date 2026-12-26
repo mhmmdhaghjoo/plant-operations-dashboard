@@ -4,7 +4,7 @@
 
 > Fallstudie: [mhmmdhaghjoo.github.io/de/plant-operations](https://mhmmdhaghjoo.github.io/de/plant-operations/) · Autor: [Mohammad Haghjoo](https://www.linkedin.com/in/mhmmdhaghjoo/) auf LinkedIn
 
-Ein Management-Bericht für ein Stickstoffdünger-Werk: Produktion gegen Plan, Stillstände und Energieverbrauch. Erstellt mit PostgreSQL und Power BI auf zwei Jahren synthetischer Daten.
+Ein Management-Bericht für ein Stickstoffdünger-Werk: Produktion gegen Plan, Stillstände und Energieverbrauch. Erstellt mit SQL Server (T-SQL) und Power BI auf zwei Jahren synthetischer Daten.
 
 Ich habe mehrere Jahre an Datenbanken und Reporting in der Petrochemie gearbeitet. Dieses Projekt baut diese Art von Reporting neu und öffentlich auf, mit erfundenen Daten. **Es werden keine Daten eines Arbeitgebers verwendet, und das Werk ist fiktiv.**
 
@@ -41,7 +41,7 @@ Diese Zahlen stammen aus dem synthetischen Datensatz:
 data/generate_data.ps1        synthetische Quelldateien (Seed 42)
         │
         ▼
-data/raw/*.csv  ──\copy──▶  Staging-Schema (Text, wie exportiert)
+data/raw/*.csv  ─BULK INSERT▶  Staging-Schema (Text, wie exportiert)
                                 │  03_transform.sql: persische Ziffern → lateinische,
                                 │  Anlagencodes vereinheitlicht, Duplikate entfernt,
                                 │  Dschalali-Textdaten mit dem Kalender verknüpft,
@@ -54,20 +54,19 @@ data/raw/*.csv  ──\copy──▶  Staging-Schema (Text, wie exportiert)
 ```
 
 ## Ausführen
-Benötigt werden PostgreSQL 14 oder neuer (mit `psql`) und Power BI Desktop. Die CSV-Dateien liegen bereits im Repository, der Generator muss also nur laufen, wenn die Daten geändert werden sollen.
+Benötigt werden SQL Server 2022 (die kostenlose Developer-Edition reicht, mit `sqlcmd`) und Power BI Desktop. Die CSV-Dateien liegen bereits im Repository, der Generator muss also nur laufen, wenn die Daten geändert werden sollen.
 
 ```powershell
 # optional: Daten neu erzeugen
 powershell -ExecutionPolicy Bypass -File data\generate_data.ps1
 
 # Datenbank aufbauen (im Hauptverzeichnis des Repositorys ausführen)
-createdb plant_ops
-psql -d plant_ops -f sql/run_all.sql
+sqlcmd -S localhost -E -C -b -i sql/run_all.sql -v DataDir="$PWD\data"
 ```
 
-Der letzte Schritt gibt die Datenqualitätsprüfungen aus. Vergleiche sie und die Ergebnisse der Views mit [docs/expected_results.md](docs/expected_results.md); `sql/verify_results.sql` gibt alle aus.
+Der letzte Schritt gibt die Datenqualitätsprüfungen aus. Vergleiche sie und die Ergebnisse der Views mit [docs/expected_results.md](docs/expected_results.md); `sql/verify_results.sql` gibt alle aus, `sql/test_expected.sql` vergleicht sie. SQL Server liest die CSV-Dateien selbst (`BULK INSERT`), sein Dienstkonto braucht also Leserechte für den Ordner `data`. GitHub Actions baut und vergleicht alles bei jedem Push in einem temporären SQL-Server-2022-Container.
 
-Danach `powerbi/plant-operations-dashboard.pbip` in Power BI Desktop öffnen und auf **Aktualisieren** klicken. Der Bericht ist als Power-BI-Projekt gespeichert, das Modell und jedes Visual sind also lesbare Textdateien. Die Daten liegen nicht in Git; die erste Aktualisierung lädt sie aus PostgreSQL. [powerbi/BUILD_GUIDE.md](powerbi/BUILD_GUIDE.md) (Englisch) erklärt, wie derselbe Bericht von Grund auf erstellt wird.
+Danach `powerbi/plant-operations-dashboard.pbip` in Power BI Desktop öffnen und auf **Aktualisieren** klicken. Der Bericht ist als Power-BI-Projekt gespeichert, das Modell und jedes Visual sind also lesbare Textdateien. Die Daten liegen nicht in Git; die erste Aktualisierung lädt sie aus SQL Server. [powerbi/BUILD_GUIDE.md](powerbi/BUILD_GUIDE.md) (Englisch) erklärt, wie derselbe Bericht von Grund auf erstellt wird.
 
 ## Aufbau des Repositorys
 | Pfad | Inhalt |
