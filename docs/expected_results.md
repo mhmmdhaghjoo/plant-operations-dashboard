@@ -2,7 +2,7 @@
 
 These numbers come from the generated data (`data/generate_data.ps1`, seed 42). They were recalculated outside the database. Your SQL views and Power BI report should match them, apart from rounding.
 
-**Checked on 2026-12-04 with PostgreSQL 16 (`sql/verify_results.sql`): everything matches.** The SQL views round each month before adding them up, so yearly tonnes can differ by up to 2 t, and some loss and hour figures by 1 in the last digit.
+**Checked on 2026-12-26 with SQL Server 2022 (`sql/test_expected.sql`, run by GitHub Actions): everything matches.** The SQL views round each month before adding them up, so yearly tonnes can differ by up to 2 t, and some loss and hour figures by 1 in the last digit.
 
 ## Cleaning (03_transform.sql, 05_quality_checks.sql)
 | Check | Expected |

@@ -47,7 +47,7 @@ The problems:
 
 What I did:
 1. **A calendar table holding both calendars, one row per day.** It is generated once with .NET's `PersianCalendar`. Text dates are joined to the calendar rather than parsed, so every Jalali date maps to exactly one Gregorian date.
-2. **The Persian digits are translated in SQL** with `translate()` before the join. A quality check confirms that no row is left unmatched.
+2. **The Persian digits are translated in SQL** with `TRANSLATE()` before the join. A quality check confirms that no row is left unmatched.
 3. **The monthly plan stays at its own grain.** The plan has no relationship to the date table; the `[Plan t]` measure uses `TREATAS` to pass the visible Jalali months to it.
 4. **Jalali time intelligence uses a month index** (`jalali_year * 12 + jalali_month`), so "previous month" means the previous Jalali month.
 
