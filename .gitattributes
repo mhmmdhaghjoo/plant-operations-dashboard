@@ -4,3 +4,5 @@
 
 # BULK INSERT expects LF line endings in the data files, on Windows too.
 *.csv text eol=lf
+# GitHub language bar: the SQL is T-SQL
+*.sql linguist-language=TSQL
